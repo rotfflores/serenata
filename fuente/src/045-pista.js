@@ -1,7 +1,7 @@
 /* ---------- canción grabada: suena en lugar de la música sintetizada ---------- */
 const PISTA_DUR=216.2;
 const PISTA=(()=>{
-  let el=null,fuente=null,filtro=null,anP=null,datosP=null,activo=false,off=0,p0=0,falla=false,arrP=null,lento=0,largo=0,ultimo=0,ultMel=0,lado=0,golpes=[],periodo=0,prox=0,nGolpe=0,ultBoom=0;
+  let enPausa=false,tPausa=0,el=null,fuente=null,filtro=null,anP=null,datosP=null,activo=false,off=0,p0=0,falla=false,arrP=null,lento=0,largo=0,ultimo=0,ultMel=0,lado=0,golpes=[],periodo=0,prox=0,nGolpe=0,ultBoom=0;
   const VUELO=.62;
   function elemento(){
     if(el)return el;
@@ -35,8 +35,10 @@ const PISTA=(()=>{
     const pr=el.play();
     if(pr&&pr.catch)pr.catch(()=>{falla=true;});
   }
-  function parar(){activo=false;arrP=null;if(el){try{el.pause();}catch(e){}}}
+  function pausar(b){enPausa=b;if(b){tPausa=tiempo();if(el){try{el.pause();}catch(e){}}}else if(el&&activo){p0=performance.now()/1000-tPausa;const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{});}}
+  function parar(){enPausa=false;activo=false;arrP=null;if(el){try{el.pause();}catch(e){}}}
   function tiempo(){
+    if(enPausa)return tPausa;
     if(!falla&&el&&el.readyState>=1&&!el.paused)return el.currentTime-off;
     if(!falla&&el&&el.ended)return PISTA_DUR;
     return performance.now()/1000-p0;
@@ -88,7 +90,7 @@ const PISTA=(()=>{
     }
     prox+=periodo;
   }
-  return {empezar,parar,tiempo,analizar,get periodo(){return periodo;},get activo(){return activo;}};
+  return {empezar,parar,pausar,tiempo,analizar,get periodo(){return periodo;},get activo(){return activo;}};
 })();
 CANCIONES.push({id:'pista',pista:true,nombre:'Canción especial',aire:'La que elegiste para esta serenata',compas:4,lider:'req'});
 {
@@ -101,6 +103,8 @@ CANCIONES.push({id:'pista',pista:true,nombre:'Canción especial',aire:'La que el
     PISTA.empezar(a,r,am);
   };
   Au.parar=()=>{PISTA.parar();_par();};
+  const _pau=Au.pausar;
+  Au.pausar=b=>{_pau(b);PISTA.pausar(!!b);};
   Au.tiempo=()=>PISTA.activo?PISTA.tiempo():_tie();
   Au.analizar=fr=>PISTA.activo?PISTA.analizar(fr):_ana(fr);
   const _arr=arreglar;

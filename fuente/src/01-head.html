@@ -137,7 +137,7 @@ h1,h2,h3,p{margin:0}
 .marca svg{width:1.25rem;height:1.25rem;fill:var(--oro);filter:drop-shadow(0 0 8px var(--oro))}
 .marca .logo{width:2.4rem;height:2.4rem;flex:none;border-radius:50%;filter:drop-shadow(0 0 10px rgba(170,140,255,.55)) drop-shadow(0 2px 6px #000a)}
 .acciones{display:flex;gap:.5rem;pointer-events:auto}
-.redondo{width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid var(--borde);background:rgba(14,8,26,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:0;transition:background .2s,transform .15s}
+.redondo{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--borde);background:rgba(14,8,26,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:0;transition:background .2s,transform .15s}
 .redondo:hover{background:rgba(40,24,64,.7)}.redondo:active{transform:scale(.94)}
 .redondo svg{width:1.3rem;height:1.3rem;fill:none;stroke:var(--marfil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .redondo[aria-pressed="true"] .ondas{display:none}
@@ -203,13 +203,41 @@ h1,h2,h3,p{margin:0}
 .pal.ok{background:none;color:var(--marfil);-webkit-text-fill-color:var(--marfil)}
 .letra .rotulo{font:400 var(--tl)/1.1 var(--f-disp);font-style:normal}
 .letra .firma{font:400 calc(var(--tl) * 1.35)/1.1 var(--f-disp);font-style:normal;background:linear-gradient(100deg,var(--oro),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
-.controles{display:flex;gap:.6rem;pointer-events:auto;flex-wrap:wrap;justify-content:center}
 
-.conteo{font-size:.85rem;color:var(--marfil-2);align-self:center;font-variant-numeric:tabular-nums}
-.avance{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.1)}
-.avance b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--oro));box-shadow:0 0 14px var(--ac)}
+/* reproductor */
+.repro{pointer-events:auto;width:min(100%,34rem);display:flex;flex-direction:column;gap:.7rem;padding:.75rem .8rem .8rem;border-radius:1.5rem;
+  background:linear-gradient(180deg,rgba(30,16,48,.72),rgba(12,6,22,.84));border:1px solid var(--borde);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:0 18px 50px -14px #000,inset 0 1px 0 rgba(255,255,255,.1);position:relative}
+.rp-fila{display:flex;align-items:center;gap:.75rem}
+.rp-play{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;border:0;display:grid;place-items:center;padding:0;cursor:pointer;color:#2a1405;
+  background:linear-gradient(160deg,var(--oro),var(--oro-2));box-shadow:0 8px 22px -6px color-mix(in srgb,var(--oro-2) 80%,transparent),inset 0 1px 0 #fff9,inset 0 -2px 0 #0002;transition:transform .15s,box-shadow .2s}
+.rp-play:hover{transform:scale(1.05)}.rp-play:active{transform:scale(.94)}
+.rp-play svg{width:1.5rem;height:1.5rem;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.rp-play .i-play{fill:currentColor;stroke-width:1.5}
+.rp-play[aria-pressed="false"] .i-play,.rp-play[aria-pressed="true"] .i-pausa{display:none}
+.rp-centro{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5rem}
+.rp-linea{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+.rp-nombre{font:600 .98rem/1.2 var(--f-ui);color:var(--marfil);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rp-tiempo{flex:none;font:500 .8rem/1 var(--f-ui);font-variant-numeric:tabular-nums;color:var(--marfil-2)}
+.rp-tiempo i{font-style:normal;opacity:.55}
+.avance{position:relative;height:.45rem;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.avance b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--ac),var(--oro));box-shadow:0 0 14px var(--ac)}
+.rp-vol{flex:none;width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid var(--borde);background:rgba(255,255,255,.07);display:grid;place-items:center;padding:0;cursor:pointer;transition:background .2s,transform .15s}
+.rp-vol:hover{background:rgba(255,255,255,.14)}.rp-vol:active{transform:scale(.94)}
+.rp-vol svg{width:1.4rem;height:1.4rem;fill:none;stroke:var(--marfil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rp-vol[aria-pressed="true"] .ondas,.rp-vol[aria-pressed="false"] .tache{display:none}
+.rp-acc{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.acc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.28rem;min-height:3.5rem;padding:.5rem .2rem;border-radius:1rem;border:1px solid var(--borde);cursor:pointer;
+  background:rgba(255,255,255,.07);color:var(--marfil);font:600 .76rem/1 var(--f-ui);letter-spacing:.02em;transition:background .2s,transform .15s,border-color .2s}
+.acc svg{width:1.45rem;height:1.45rem;fill:none;stroke:var(--oro);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.acc:hover{background:rgba(255,255,255,.14);border-color:color-mix(in srgb,var(--oro) 45%,transparent)}.acc:active{transform:scale(.95);background:rgba(255,255,255,.2)}
+.conteo{position:absolute;top:-.4rem;right:-.15rem;min-width:1.35rem;height:1.35rem;padding:0 .3rem;border-radius:999px;background:var(--ac);color:#fff;font:700 .72rem/1 var(--f-ui);font-variant-numeric:tabular-nums;display:grid;place-items:center;box-shadow:0 2px 10px #0008}
+.conteo:empty{display:none}
+.app[data-estado="canta"] #btnSonido{display:none}
+.app[data-pausa="1"] .etiqueta i{animation-play-state:paused;opacity:.5}
+@media (max-width:420px){.rp-fila{gap:.55rem}.rp-play{width:3.2rem;height:3.2rem}.acc{min-height:3.3rem;font-size:.72rem}}
 .consejo{position:absolute;left:50%;top:max(4.4rem,calc(env(safe-area-inset-top,0px) + 3.8rem));transform:translateX(-50%);padding:.4rem .95rem;border-radius:999px;background:rgba(14,8,26,.6);border:1px solid var(--borde);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.82rem;font-weight:500;white-space:nowrap;pointer-events:none;transition:opacity .8s;z-index:6}
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.82rem;font-weight:500;white-space:nowrap;max-width:calc(100% - 1.5rem);overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .8s;z-index:6}
 .consejo.fuera{opacity:0}
 .app:not([data-estado="canta"]) .consejo{display:none}
 

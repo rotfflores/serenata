@@ -31,38 +31,88 @@ const proyX=(x,f)=>Geo.ox+(x+200)*Geo.k-Cam.x*Geo.amp*f*Geo.k;
 const proyY=(y,f)=>Geo.oy+y*Geo.k-Cam.y*Geo.ampY*f*Geo.k;
 
 function brazo(d,claro,oscuro){return `<path d="${d}" fill="none" stroke="${oscuro}" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${claro}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>`;}
-function guitarra(x,y,rot,k){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><rect x="26" y="-4.5" width="56" height="9" fill="#3a2212"/><path d="M82,-7 h15 q4,7 0,14 h-15z" fill="#1c120a"/><ellipse cx="-14" cy="0" rx="27" ry="24" fill="#d9964a" stroke="#7a3f14" stroke-width="3"/><ellipse cx="15" cy="0" rx="20" ry="18" fill="#d9964a" stroke="#7a3f14" stroke-width="3"/><ellipse cx="2" cy="0" rx="16" ry="14" fill="#d9964a"/><circle cx="5" cy="0" r="8" fill="#2a1608" stroke="#e3a422" stroke-width="1.6"/><rect x="-31" y="-7" width="4" height="14" rx="1" fill="#2a1608"/><path d="M-29,-3 H94 M-29,0 H94 M-29,3 H94" stroke="#fff6dd" stroke-width=".7" opacity=".75"/></g>`;}
+function guitarra(x,y,rot,k){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><rect x="26" y="-4.5" width="56" height="9" fill="#3a2212"/><path d="M82,-7 h15 q4,7 0,14 h-15z" fill="#1c120a"/><ellipse cx="-14" cy="0" rx="27" ry="24" fill="#d9964a" stroke="#7a3f14" stroke-width="3"/><ellipse cx="15" cy="0" rx="20" ry="18" fill="#d9964a" stroke="#7a3f14" stroke-width="3"/><ellipse cx="2" cy="0" rx="16" ry="14" fill="#d9964a"/><ellipse cx="-10" cy="-9" rx="15" ry="6" fill="#fff" opacity=".16"/><circle cx="5" cy="0" r="8" fill="#2a1608" stroke="#e3a422" stroke-width="1.6"/><circle cx="5" cy="0" r="11" fill="none" stroke="#7a3f14" stroke-width="1"/><rect x="-14" y="-6" width="4" height="12" rx="1" fill="#1c120a"/><path d="M36,-4.5 v9 M46,-4.5 v9 M55,-4.5 v9 M63,-4.5 v9 M70,-4.5 v9 M76,-4.5 v9" stroke="#c9b48a" stroke-width=".8" opacity=".7"/><circle cx="86" cy="-7" r="1.5" fill="#efe6cc"/><circle cx="93" cy="-7" r="1.5" fill="#efe6cc"/><circle cx="86" cy="7" r="1.5" fill="#efe6cc"/><circle cx="93" cy="7" r="1.5" fill="#efe6cc"/><rect x="-31" y="-7" width="4" height="14" rx="1" fill="#2a1608"/><path d="M-29,-3 H94 M-29,0 H94 M-29,3 H94" stroke="#fff6dd" stroke-width=".7" opacity=".75"/></g>`;}
 function guitarron(){return `<g transform="translate(-4 -96) rotate(-38)"><rect x="34" y="-5.5" width="50" height="11" fill="#3a2212"/><path d="M84,-9 h19 q5,9 0,18 h-19z" fill="#1c120a"/><ellipse cx="-10" cy="0" rx="40" ry="37" fill="#c98238" stroke="#6e3711" stroke-width="3"/><ellipse cx="26" cy="0" rx="25" ry="24" fill="#c98238" stroke="#6e3711" stroke-width="3"/><ellipse cx="10" cy="0" rx="22" ry="20" fill="#c98238"/><circle cx="8" cy="0" r="11" fill="#2a1608" stroke="#e3a422" stroke-width="1.8"/><path d="M-42,-4 H100 M-42,0 H100 M-42,4 H100" stroke="#fff6dd" stroke-width=".9" opacity=".75"/></g>`;}
+function trompeta(){return `<path d="M3,-161 L46,-194" stroke="#e9b53a" stroke-width="5.5" stroke-linecap="round"/><path d="M5,-158 L44,-188" stroke="#fff3c4" stroke-width="1.4" opacity=".55" stroke-linecap="round"/><path d="M40,-190 L66,-222 L72,-196Z" fill="#f2c64e" stroke="#b7811b" stroke-width="1.5"/><path d="M48,-196 L66,-216" stroke="#fff6cf" stroke-width="2" opacity=".6" stroke-linecap="round"/><path d="M16,-176 l5,7 M23,-181 l5,7 M30,-186 l5,7" stroke="#b7811b" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="-177" r="1.8" fill="#fff3c4"/><circle cx="23" cy="-182" r="1.8" fill="#fff3c4"/><circle cx="30" cy="-187" r="1.8" fill="#fff3c4"/>`;}
+const TRAJES={
+  crema:{T:'#f1e2c4',S:'#cdb68a',D:'#a88f5e',L:'#fff6df'},
+  negro:{T:'#2e2733',S:'#17121c',D:'#0b0810',L:'#4a4054'},
+  vino:{T:'#7c2036',S:'#541325',D:'#2f0a14',L:'#a03550'}
+};
+const mixc=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');};
 function musico(o){
-  const T='#f1e2c4',TS='#cdb68a',ORO='#e3a422',PIEL='#b9764a',PELO='#1d120c';
-  const mano=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${PIEL}"/>`;
+  const TR=TRAJES[o.traje||'crema'],T=TR.T,TS=TR.S,TD=TR.D,TL=TR.L,ORO='#e3a422',ORO2='#ffd873',PELO='#1d120c';
+  const PIEL=o.piel||'#b9764a',PS=mixc(PIEL,'#2a1208',.35),PL=mixc(PIEL,'#ffe2c0',.3),id=o.id;
+  const mano=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="6.5" fill="${PIEL}"/><path d="M${x-4},${y+3} q4,3 8,0" fill="none" stroke="${PS}" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><ellipse cx="${x-1.6}" cy="${y-2.6}" rx="2.8" ry="1.7" fill="${PL}" opacity=".55"/></g>`;
+  const brazoT=(d,c,s)=>brazo(d,c,s)+(()=>{const n=d.match(/-?\d+\.?\d*/g).map(Number),l=n.length,ax=n[l-4],ay=n[l-3],bx=n[l-2],by=n[l-1];if(isNaN(ax))return '';const p=u=>`${(ax+(bx-ax)*u).toFixed(1)},${(ay+(by-ay)*u).toFixed(1)}`;
+    return `<path d="M${p(.62)} L${p(.8)}" stroke="${ORO}" stroke-width="15" stroke-linecap="butt" fill="none"/><path d="M${p(.66)} L${p(.76)}" stroke="${ORO2}" stroke-width="15.4" stroke-linecap="butt" fill="none" opacity=".55"/>`;})()
+    +`<path d="${d}" fill="none" stroke="#fff" stroke-opacity="${o.traje==='negro'?.12:.3}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.4 -2.6)"/>`;
+  const B=brazoT;
   let inst='';
-  if(o.inst==='guitarra')inst=guitarra(-2,-104,-20,1)+brazo('M31,-143 L50,-117 L56,-125',T,TS)+mano(56,-126)+brazo('M-31,-143 L-45,-114',T,TS)+`<g class="brazo" data-eje="-45 -114">${brazo('M-45,-114 L-12,-103',T,TS)}${mano(-9,-102)}</g>`;
-  else if(o.inst==='guitarron')inst=guitarron()+brazo('M31,-143 L49,-120 L46,-134',T,TS)+mano(46,-136)+brazo('M-31,-143 L-46,-112',T,TS)+`<g class="brazo" data-eje="-46 -112">${brazo('M-46,-112 L-9,-99',T,TS)}${mano(-6,-98)}</g>`;
-  else if(o.inst==='trompeta')inst=`<path d="M3,-161 L46,-194" stroke="#e9b53a" stroke-width="5.5" stroke-linecap="round"/><path d="M40,-190 L66,-222 L72,-196Z" fill="#f2c64e" stroke="#b7811b" stroke-width="1.5"/><path d="M16,-176 l5,7 M23,-181 l5,7 M30,-186 l5,7" stroke="#b7811b" stroke-width="4" stroke-linecap="round"/>${brazo('M-31,-143 L-38,-122 L13,-165',T,TS)}${mano(15,-167)}${brazo('M31,-143 L45,-124 L28,-175',T,TS)}${mano(28,-177)}`;
+  if(o.inst==='guitarra')inst=guitarra(-2,-104,-20,1)+B('M31,-143 L50,-117 L56,-125',T,TS)+mano(56,-126)+B('M-31,-143 L-45,-114',T,TS)+`<g class="brazo" data-eje="-45 -114">${B('M-45,-114 L-12,-103',T,TS)}${mano(-9,-102)}</g>`;
+  else if(o.inst==='guitarron')inst=guitarron()+B('M31,-143 L49,-120 L46,-134',T,TS)+mano(46,-136)+B('M-31,-143 L-46,-112',T,TS)+`<g class="brazo" data-eje="-46 -112">${B('M-46,-112 L-9,-99',T,TS)}${mano(-6,-98)}</g>`;
+  else if(o.inst==='trompeta')inst=trompeta()+B('M-31,-143 L-38,-122 L13,-165',T,TS)+mano(15,-167)+B('M31,-143 L45,-124 L28,-175',T,TS)+mano(28,-177);
   else if(o.inst==='tuba')inst=`<path d="M4,-160 q14,4 14,22" fill="none" stroke="#c99a2e" stroke-width="4" stroke-linecap="round"/>`
-    +`<path d="M-16,-128 L-44,-214 L-78,-252 L-8,-262 L-22,-222 L4,-130Z" fill="#e9b53a" stroke="#a8741a" stroke-width="2"/><path d="M-30,-196 L-14,-140" stroke="#fff3c4" stroke-width="3" opacity=".55" stroke-linecap="round"/>`
+    +`<path d="M-16,-128 L-44,-214 L-78,-252 L-8,-262 L-22,-222 L4,-130Z" fill="#e9b53a" stroke="#a8741a" stroke-width="2"/><path d="M-30,-196 L-14,-140" stroke="#fff3c4" stroke-width="3" opacity=".55" stroke-linecap="round"/><path d="M-60,-244 L-26,-176" stroke="#8a5a10" stroke-width="3" opacity=".3" stroke-linecap="round"/>`
     +`<ellipse cx="-43" cy="-257" rx="36" ry="10" fill="#f6cf58" stroke="#a8741a" stroke-width="2"/><ellipse cx="-43" cy="-257" rx="27" ry="6" fill="#6e470c"/>`
     +`<ellipse cx="0" cy="-112" rx="30" ry="34" fill="#e9b53a" stroke="#a8741a" stroke-width="2.4"/><ellipse cx="0" cy="-112" rx="18" ry="22" fill="none" stroke="#a8741a" stroke-width="3"/><ellipse cx="-8" cy="-122" rx="7" ry="10" fill="#fff3c4" opacity=".45"/>`
-    +`<path d="M14,-138 v-12 M21,-136 v-12 M28,-133 v-12" stroke="#a8741a" stroke-width="4" stroke-linecap="round"/>`
-    +brazo('M-31,-143 L-40,-108 L-14,-100',T,TS)+mano(-12,-100)+brazo('M31,-143 L40,-124 L24,-144',T,TS)+mano(22,-146);
+    +`<path d="M14,-138 v-12 M21,-136 v-12 M28,-133 v-12" stroke="#a8741a" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="-151" r="2.6" fill="#fff3c4"/><circle cx="21" cy="-149" r="2.6" fill="#fff3c4"/><circle cx="28" cy="-146" r="2.6" fill="#fff3c4"/>`
+    +B('M-31,-143 L-40,-108 L-14,-100',T,TS)+mano(-12,-100)+B('M31,-143 L40,-124 L24,-144',T,TS)+mano(22,-146);
   else if(o.inst==='violin')inst=`<g transform="translate(6 -152) rotate(-14)"><rect x="18" y="-3" width="44" height="6" fill="#2a1608"/><path d="M60,-5 h12 q3,5 0,10 h-12z" fill="#1c120a"/><ellipse cx="-4" cy="0" rx="15" ry="13" fill="#a8461a" stroke="#5a2208" stroke-width="2"/><ellipse cx="14" cy="0" rx="11" ry="10" fill="#a8461a" stroke="#5a2208" stroke-width="2"/><ellipse cx="5" cy="0" rx="9" ry="8" fill="#a8461a"/><path d="M-2,-6 q3,6 0,12 M10,-6 q-3,6 0,12" stroke="#2a1608" stroke-width="1.4" fill="none"/></g>`
-    +brazo('M31,-143 L62,-134 L68,-150',T,TS)+mano(68,-152)+brazo('M-31,-143 L-46,-118',T,TS)
-    +`<g class="brazo" data-eje="-46 -118">${brazo('M-46,-118 L-14,-138',T,TS)}${mano(-12,-139)}<path d="M-38,-108 L44,-176" stroke="#3a2212" stroke-width="2.6" stroke-linecap="round"/><path d="M-36,-110 L42,-174" stroke="#f3ead2" stroke-width="1" opacity=".8"/></g>`;
-  else inst=`<g class="i-req">${guitarra(-2,-106,-24,.84)}${brazo('M31,-143 L46,-120 L46,-128',T,TS)}${mano(46,-130)}${brazo('M-31,-143 L-44,-116',T,TS)}<g class="brazo" data-eje="-44 -116">${brazo('M-44,-116 L-13,-106',T,TS)}${mano(-10,-105)}</g></g>`
-    +`<g class="i-tromp"><path d="M3,-161 L46,-194" stroke="#e9b53a" stroke-width="5.5" stroke-linecap="round"/><path d="M40,-190 L66,-222 L72,-196Z" fill="#f2c64e" stroke="#b7811b" stroke-width="1.5"/><path d="M16,-176 l5,7 M23,-181 l5,7 M30,-186 l5,7" stroke="#b7811b" stroke-width="4" stroke-linecap="round"/>${brazo('M-31,-143 L-38,-122 L13,-165',T,TS)}${mano(15,-167)}${brazo('M31,-143 L45,-124 L28,-175',T,TS)}${mano(28,-177)}</g>`;
-  return `<g class="musico" id="${o.id}" transform="translate(${o.x} ${o.y}) scale(${o.s})"><ellipse cx="0" cy="4" rx="54" ry="9" fill="#05041a" opacity=".5"/><g class="cuerpo">`
-   +`<path d="M-23,-86 H-3 L-5,-8 H-20Z M3,-86 H23 L20,-8 H5Z" fill="${T}"/><path d="M-21,-80 L-18,-12 M21,-80 L18,-12" stroke="${ORO}" stroke-width="2.4" stroke-dasharray="1 6" stroke-linecap="round"/>`
-   +`<path d="M-24,-9 h20 v9 h-25 q-1,-6 5,-9z M4,-9 h20 q6,3 5,9 h-25z" fill="#2a1a12"/>`
-   +`<path d="M-37,-150 Q0,-161 37,-150 L29,-84 Q0,-78 -29,-84Z" fill="${T}"/><path d="M-29,-84 Q0,-78 29,-84 L30,-93 Q0,-87 -30,-93Z" class="${o.cls}"/>`
-   +`<path d="M-10,-155 L10,-155 L0,-116Z" fill="#fffaf0"/><path d="M-10,-155 L0,-116 L10,-155" fill="none" stroke="${ORO}" stroke-width="2"/>`
-   +`<g class="cabeza"><ellipse cx="0" cy="-181" rx="57" ry="43" fill="${T}" stroke="${ORO}" stroke-width="2.5"/><ellipse cx="0" cy="-181" rx="46" ry="33" fill="none" stroke="${ORO}" stroke-width="2.6" stroke-dasharray="2 6" stroke-linecap="round"/>`
-   +`<ellipse cx="0" cy="-199" rx="19" ry="15" fill="${TS}" stroke="${ORO}" stroke-width="1.6"/><rect x="-7" y="-158" width="14" height="10" fill="#9a5c38"/><circle cx="0" cy="-173" r="20.5" fill="${PIEL}"/>`
-   +`<path d="M-12,-177 q4,-5 8,0 M4,-177 q4,-5 8,0" stroke="${PELO}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-13,-166 Q-6,-171 0,-167 Q6,-171 13,-166 Q6,-162 0,-164 Q-6,-162 -13,-166Z" fill="${PELO}"/><ellipse class="boca" cx="0" cy="-159.5" rx="5.5" ry="1.3" fill="#4a0f1c"/></g>`
-   +`<path d="M0,-149 l-15,-8 v16Z M0,-149 l15,-8 v16Z" class="${o.cls}"/><circle cx="0" cy="-149" r="3.8" class="${o.cls}" stroke="#0d0b2b" stroke-opacity=".35"/>`
+    +B('M31,-143 L62,-134 L68,-150',T,TS)+mano(68,-152)+B('M-31,-143 L-46,-118',T,TS)
+    +`<g class="brazo" data-eje="-46 -118">${B('M-46,-118 L-14,-138',T,TS)}${mano(-12,-139)}<path d="M-38,-108 L44,-176" stroke="#3a2212" stroke-width="2.6" stroke-linecap="round"/><path d="M-36,-110 L42,-174" stroke="#f3ead2" stroke-width="1" opacity=".8"/></g>`;
+  else inst=`<g class="i-req">${guitarra(-2,-106,-24,.84)}${B('M31,-143 L46,-120 L46,-128',T,TS)}${mano(46,-130)}${B('M-31,-143 L-44,-116',T,TS)}<g class="brazo" data-eje="-44 -116">${B('M-44,-116 L-13,-106',T,TS)}${mano(-10,-105)}</g></g>`
+    +`<g class="i-tromp">${trompeta()}${B('M-31,-143 L-38,-122 L13,-165',T,TS)}${mano(15,-167)}${B('M31,-143 L45,-124 L28,-175',T,TS)}${mano(28,-177)}</g>`;
+  const bg=o.bigote||0;
+  const BIG=[
+    `<path d="M-14,-165 Q-7,-171 0,-167 Q7,-171 14,-165 Q16,-162 12,-163 Q6,-165 0,-164 Q-6,-165 -12,-163 Q-16,-162 -14,-165Z" fill="${PELO}"/>`,
+    `<path d="M-11,-166 Q-5,-170 0,-167 Q5,-170 11,-166 Q5,-164.5 0,-165.5 Q-5,-164.5 -11,-166Z" fill="${PELO}"/>`,
+    `<path d="M-13,-166 Q-6,-171 0,-167 Q6,-171 13,-166 Q17,-168 19,-172 Q18,-163 12,-163 Q6,-165 0,-164.5 Q-6,-165 -12,-163 Q-18,-163 -19,-172 Q-17,-168 -13,-166Z" fill="${PELO}"/>`,
+    `<path d="M-15,-166 Q-7,-172 0,-168 Q7,-172 15,-166 Q9,-163 0,-164 Q-9,-163 -15,-166Z" fill="${PELO}"/><path d="M-8,-153.5 Q0,-149 8,-153.5 Q4,-151 0,-151 Q-4,-151 -8,-153.5Z" fill="${PELO}" opacity=".92"/>`
+  ][bg];
+  return `<g class="musico" id="${id}" data-piel="${PIEL}" data-t="${T}" data-ts="${TS}" transform="translate(${o.x} ${o.y}) scale(${o.s})"><defs>`
+   +`<linearGradient id="${id}j" x1="0" x2="1"><stop offset="0" stop-color="${TL}"/><stop offset=".5" stop-color="${T}"/><stop offset="1" stop-color="${TS}"/></linearGradient>`
+   +`<linearGradient id="${id}p" x1="0" x2="1"><stop offset="0" stop-color="${T}"/><stop offset="1" stop-color="${TS}"/></linearGradient>`
+   +`<radialGradient id="${id}h" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="${TL}"/><stop offset=".6" stop-color="${T}"/><stop offset="1" stop-color="${TS}"/></radialGradient>`
+   +`<radialGradient id="${id}f" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="${PL}"/><stop offset=".55" stop-color="${PIEL}"/><stop offset="1" stop-color="${PS}"/></radialGradient>`
+   +`</defs><ellipse cx="0" cy="4" rx="54" ry="9" fill="#05041a" opacity=".5"/><g class="cuerpo">`
+   /* piernas con costura dorada y botonadura */
+   +`<path d="M-23,-86 H-3 L-5,-8 H-20Z M3,-86 H23 L20,-8 H5Z" fill="url(#${id}p)"/><path d="M-3,-86 L-5,-8 M3,-86 L5,-8" stroke="${TD}" stroke-width="1.6" opacity=".5"/>`
+   +`<path d="M-21,-80 L-18,-12 M21,-80 L18,-12" stroke="${ORO}" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path d="M-21,-80 L-18,-12 M21,-80 L18,-12" stroke="${ORO2}" stroke-width="3.2" stroke-dasharray="1 7" stroke-linecap="round"/>`
+   /* botas */
+   +`<g class="pie"><path d="M-25,-10 h21 v8 q1,6 -3,6 h-24 q-3,-1 -1,-5 q5,-1 7,-9z" fill="#2a1a12"/><path d="M-24,-1 q8,-3 21,-2" stroke="#6b4a36" stroke-width="1.4" fill="none" opacity=".7"/><rect x="-14" y="2" width="9" height="3" fill="#120a06"/>`
+   +`<path d="M4,-10 h21 q6,3 5,9 q-1,3 -4,3 h-23 q-1,-4 1,-6z" fill="#2a1a12"/><path d="M5,-1 q8,-3 21,-2" stroke="#6b4a36" stroke-width="1.4" fill="none" opacity=".7"/><rect x="4" y="2" width="9" height="3" fill="#120a06"/></g>`
+   /* torso: saco corto charro */
+   +`<g class="torso"><path d="M-37,-150 Q0,-161 37,-150 L29,-84 Q0,-78 -29,-84Z" fill="url(#${id}j)"/>`
+   +`<path d="M-37,-150 Q-31,-142 -30,-124 M37,-150 Q31,-142 30,-124" fill="none" stroke="${ORO}" stroke-width="2" stroke-dasharray="1 4.5" stroke-linecap="round"/>`
+   +`<path d="M-10,-155 L10,-155 L0,-116Z" fill="#fffaf0"/>`
+   +`<path d="M-11,-157 L-27,-148 L-15,-110 L-1,-117Z M11,-157 L27,-148 L15,-110 L1,-117Z" fill="${TS}" stroke="${ORO}" stroke-width="1.3" stroke-linejoin="round"/>`
+   +`<path d="M-29,-84 Q0,-78 29,-84 L30,-93 Q0,-87 -30,-93Z" class="${o.cls}"/><path d="M-30,-93 Q0,-87 30,-93 M-29,-84 Q0,-78 29,-84" fill="none" stroke="${ORO}" stroke-width="1.6"/>`
+   +`<rect x="-7" y="-95" width="14" height="11" rx="2.5" fill="${ORO}" stroke="#7a4f08" stroke-width="1.2"/><rect x="-4" y="-92" width="8" height="5" rx="1.5" fill="${ORO2}"/>`
+   +`<circle cx="-12" cy="-106" r="2.3" fill="${ORO2}" stroke="#9a6a10" stroke-width=".8"/><circle cx="12" cy="-106" r="2.3" fill="${ORO2}" stroke="#9a6a10" stroke-width=".8"/><circle cx="-14" cy="-118" r="2.2" fill="${ORO2}" stroke="#9a6a10" stroke-width=".8"/><circle cx="14" cy="-118" r="2.2" fill="${ORO2}" stroke="#9a6a10" stroke-width=".8"/>`
+   +`</g>`
+   +`<rect x="-7" y="-160" width="14" height="13" fill="${PS}"/>`
+   /* cabeza: la cabeza gira un poco con el ritmo (giro), el sombrero es el mismo que antes pero con más volumen */
+   +`<g class="giro"><g class="cabeza">`
+   +`<ellipse cx="0" cy="-181" rx="57" ry="43" fill="url(#${id}h)" stroke="${ORO}" stroke-width="2.5"/>`
+   +`<path d="M-53,-168 Q0,-134 53,-168" fill="none" stroke="#fff" stroke-width="2" opacity=".22" stroke-linecap="round"/>`
+   +`<ellipse cx="0" cy="-181" rx="46" ry="33" fill="none" stroke="${ORO}" stroke-width="2.6" stroke-dasharray="2 6" stroke-linecap="round"/>`
+   +`<ellipse cx="0" cy="-181" rx="51" ry="38" fill="none" stroke="${TD}" stroke-width="1.2" opacity=".35"/>`
+   +`<ellipse cx="0" cy="-199" rx="19" ry="15" fill="url(#${id}h)" stroke="${ORO}" stroke-width="1.6"/><path d="M-19,-196 Q0,-183 19,-196 L19,-200 Q0,-188 -19,-200Z" class="${o.cls}"/><ellipse cx="-5" cy="-206" rx="9" ry="4" fill="#fff" opacity=".22"/>`
+   +`<circle cx="-20" cy="-173" r="4.3" fill="${PS}"/><circle cx="20" cy="-173" r="4.3" fill="${PS}"/>`
+   +`<circle cx="0" cy="-173" r="20.5" fill="url(#${id}f)"/>`
+   +`<ellipse cx="-12" cy="-165" rx="4.6" ry="3" fill="#e0707a" opacity=".3"/><ellipse cx="12" cy="-165" rx="4.6" ry="3" fill="#e0707a" opacity=".3"/>`
+   +`<path d="M-19,-177 q-1,6 1,10 M19,-177 q1,6 -1,10" stroke="${PELO}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>`
+   +`<g class="ojos"><ellipse cx="-7.2" cy="-176" rx="3.5" ry="2.7" fill="#fbf4ea"/><ellipse cx="7.2" cy="-176" rx="3.5" ry="2.7" fill="#fbf4ea"/><circle cx="-6.6" cy="-175.6" r="2.1" fill="#3a2010"/><circle cx="7.8" cy="-175.6" r="2.1" fill="#3a2010"/><circle cx="-6.6" cy="-175.6" r="1" fill="#0a0504"/><circle cx="7.8" cy="-175.6" r="1" fill="#0a0504"/><circle cx="-5.8" cy="-176.5" r=".7" fill="#fff"/><circle cx="8.6" cy="-176.5" r=".7" fill="#fff"/><path d="M-11,-177.5 q3.8,-3 7.6,0 M3.6,-177.5 q3.8,-3 7.6,0" stroke="${PELO}" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`
+   +`<g class="cejas"><path d="M-12.5,-182 q4.5,-3.6 9,-1.2 M3.5,-183.2 q4.5,-2.4 9,1.2" stroke="${PELO}" stroke-width="2.3" fill="none" stroke-linecap="round"/></g>`
+   +`<path d="M.5,-176 q-3.5,6 -2,9.5 q2.5,1.4 5,0" fill="none" stroke="${PS}" stroke-width="1.5" stroke-linecap="round" opacity=".8"/><circle cx="-1.5" cy="-171.5" r="1.4" fill="${PL}" opacity=".6"/>`
+   +BIG
+   +`<ellipse class="boca" cx="0" cy="-159.5" rx="5.5" ry="1.3" fill="#4a0f1c"/>`
+   +`<path d="M-17,-168 Q-13,-148 0,-146.5 Q13,-148 17,-168" fill="none" stroke="${ORO}" stroke-width="1.5" opacity=".85" stroke-linecap="round"/>`
+   +`</g></g>`
+   +`<path d="M0,-149 l-15,-8 v16Z M0,-149 l15,-8 v16Z" class="${o.cls}"/><path d="M-15,-157 L0,-149 L-15,-141 M15,-157 L0,-149 L15,-141" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1"/><circle cx="0" cy="-149" r="3.8" class="${o.cls}" stroke="#0d0b2b" stroke-opacity=".35"/>`
    +inst+`</g></g>`;
 }
-
 
 const Esc=(()=>{
   const svg=$('#svg'),COL=['k0','k1','k2','k3','k4','k5'];
@@ -159,7 +209,7 @@ const Esc=(()=>{
 
   const capas=[...svg.querySelectorAll('.cap')].map(g=>({g,f:+g.dataset.f}));
   /* músicos */
-  $('#musicos').innerHTML=musico({id:'m4',x:192,y:590,s:1.04,cls:'k3',inst:'trompeta'})+musico({id:'m5',x:640,y:590,s:1.04,cls:'k4',inst:'tuba'})+musico({id:'m1',x:300,y:604,s:1.12,cls:'k0',inst:'requinto'})+musico({id:'m3',x:528,y:604,s:1.12,cls:'k1',inst:'guitarron'})+musico({id:'m2',x:414,y:620,s:1.22,cls:'k2',inst:'guitarra'});
+  $('#musicos').innerHTML=musico({id:'m4',x:192,y:590,s:1.04,cls:'k3',inst:'trompeta',piel:'#c98a5c',bigote:2,traje:'vino'})+musico({id:'m5',x:640,y:590,s:1.04,cls:'k4',inst:'tuba',piel:'#a2643c',bigote:3,traje:'crema'})+musico({id:'m1',x:300,y:604,s:1.12,cls:'k0',inst:'requinto',piel:'#d19a6e',bigote:1,traje:'crema'})+musico({id:'m3',x:528,y:604,s:1.12,cls:'k1',inst:'guitarron',piel:'#b06f45',bigote:0,traje:'vino'})+musico({id:'m2',x:414,y:620,s:1.22,cls:'k2',inst:'guitarra',piel:'#b9764a',bigote:2,traje:'negro'});
   /* entregas a la cámara: un músico camina al frente, extiende el brazo y ofrece un objeto (sobre o ramo) */
   const RAMO=`<path d="M-3,10 L3,10 L2,40 L-2,40Z" fill="#2f7a3f"/><path d="M-17,6 L0,44 L17,6Z" fill="#fbe9c9" stroke="#d6b27a" stroke-width="1.4"/><path d="M-8,26 q8,-4 16,0 l-3,5 q-5,-3 -10,0z" fill="#ff5c93"/>`
     +[[-11,-3,'#2f9a5a',-.6],[11,-3,'#2f9a5a',.6],[0,-16,'#3aa866',0]].map(([x,y,c,r])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="4" fill="${c}" transform="rotate(${f1(r*57)} ${x} ${y})"/>`).join('')
@@ -169,13 +219,13 @@ const Esc=(()=>{
   function prepEnt(id){
     if(entP[id])return entP[id];
     const m=document.getElementById(id),T=m.getAttribute('transform'),n=/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/.exec(T);
-    m.insertAdjacentHTML('beforeend',`<g class="entrega" style="display:none"><path class="bE1" fill="none" stroke="#cdb68a" stroke-linecap="round"/><path class="bE2" fill="none" stroke="#f1e2c4" stroke-linecap="round"/><g class="obj"></g><circle class="manoE" fill="#b9764a"/></g>`);
+    m.insertAdjacentHTML('beforeend',`<g class="entrega" style="display:none"><path class="bE1" fill="none" stroke="${m.dataset.ts||'#cdb68a'}" stroke-linecap="round"/><path class="bE2" fill="none" stroke="${m.dataset.t||'#f1e2c4'}" stroke-linecap="round"/><g class="obj"></g><circle class="manoE" fill="${m.dataset.piel||'#b9764a'}"/></g>`);
     const g=m.lastElementChild;
     return entP[id]={m,T,x0:+n[1],y0:+n[2],s0:+n[3],sig:m.nextSibling,g,obj:g.querySelector('.obj'),b1:g.querySelector('.bE1'),b2:g.querySelector('.bE2'),mano:g.querySelector('.manoE')};
   }
   let ent=null;
   const suave=x=>x*x*(3-2*x);
-  const ms=['m1','m2','m3','m4','m5'].map(id=>{const g=document.getElementById(id);return {cuerpo:g.querySelector('.cuerpo'),brazos:[...g.querySelectorAll('.brazo')],boca:g.querySelector('.boca'),cabeza:g.querySelector('.cabeza'),arm:0,canto:0,ab:0};});
+  const ms=['m1','m2','m3','m4','m5'].map(id=>{const g=document.getElementById(id);return {giro:g.querySelector('.giro'),ojos:g.querySelector('.ojos'),cejas:g.querySelector('.cejas'),torso:g.querySelector('.torso'),pie:g.querySelector('.pie'),parp:1+Math.random()*3,parpT:-9,cuerpo:g.querySelector('.cuerpo'),brazos:[...g.querySelectorAll('.brazo')],boca:g.querySelector('.boca'),cabeza:g.querySelector('.cabeza'),arm:0,canto:0,ab:0};});
   const gPic=$('#picado'),gFocos=$('#focos'),ecual=$('#ecual'),elApp=$('#app');
   let golpe=1,tVent=[],qAnt=0;
   for(let i=0;i<40;i++){const v=document.getElementById('v'+i);if(!v)break;tVent.push(v);if(i>=4&&i%3===1)v.classList.add('tenue');}
@@ -266,6 +316,15 @@ const Esc=(()=>{
         m.ab+=(meta-m.ab)*Math.min(1,dt*16);
         m.boca.setAttribute('ry',(1.3+m.ab*5.2).toFixed(2));
         m.boca.setAttribute('rx',(5.5-m.ab*1.2).toFixed(2));
+        if(m.giro){const gg=REDUCE?0:(tocando?2.6*Math.sin(Math.PI*2*t/(compas*2)+i*.9+.7)+m.ab*2.2:1.1*Math.sin(reloj*.7+i));m.giro.setAttribute('transform',`rotate(${gg.toFixed(2)} 0 -150)`);}
+        if(m.ojos){
+          if(reloj>m.parp){m.parpT=reloj;m.parp=reloj+2.2+Math.random()*3.8;}
+          const q=reloj-m.parpT,sc=q<.15?1-.93*Math.sin(Math.PI*q/.15):1;
+          m.ojos.setAttribute('transform',`translate(0 ${(-176*(1-sc)).toFixed(2)}) scale(1 ${sc.toFixed(3)})`);
+          m.cejas.setAttribute('transform',`translate(0 ${(-m.ab*2.2-(tocando?.6:0)).toFixed(2)})`);
+        }
+        if(m.torso&&!REDUCE){const bb=1+.011*Math.sin(reloj*1.7+i*1.3)+nivel*.012;m.torso.setAttribute('transform',`translate(0 ${(-86*(1-bb)).toFixed(2)}) scale(1 ${bb.toFixed(4)})`);}
+        if(m.pie&&!REDUCE)m.pie.setAttribute('transform',`translate(0 ${tocando?(-2.4*Math.max(0,Math.sin(Math.PI*t/(compas/2)+i*.8))).toFixed(2):0})`);
       });
       gPic.style.setProperty('--sw',(5+nivel*13).toFixed(1));
       gFocos.style.setProperty('--lv',nivel.toFixed(2));

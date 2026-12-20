@@ -221,7 +221,8 @@ function comenzar(){
   iVis=0;terminado=false;corriendo=true;modo='cancion';
   svgEl.setAttribute('data-lider',cancion.lider);
   for(let i=0;i<6;i++)Esc.ventana(i,false);
-  $('#avance').style.width='0';$('#conteo').textContent='';$('#conteo').dataset.n=0;flores=0;
+  app.dataset.pausa='0';$('#btnPausa').setAttribute('aria-pressed','false');$('#btnPausa').setAttribute('aria-label','Pausar la serenata');$('#rpNombre').textContent=cancion.nombre;$('#rpD').textContent=mmss(arr.fin);$('#rpT').textContent='0:00';
+  $('#avance').style.width='0';$('#conteo').textContent='';$('#btnFlor').removeAttribute('aria-label');$('#conteo').dataset.n=0;flores=0;
   limpiaLetra();
   estado('canta');
   Au.empezar(arr,cancion,conPuertas?1.8:.9,conPuertas);
@@ -244,7 +245,7 @@ function flor(x){
   $('#pista').classList.add('fuera');flores++;
   /* un ramito de tres rosas por toque */
   const x0=x==null?270+Math.random()*320:x;
-  for(let i=0;i<3;i++)Fx.rosa(x0+(i-1)*40,()=>{const n=+$('#conteo').dataset.n+1||1;$('#conteo').dataset.n=n;$('#conteo').textContent=n===1?'1 flor en la calle':n+' flores en la calle';if(!i)Esc.saludar(1);if(n>=10&&!ramoDado){ramoDado=true;setTimeout(entregarRamo,500);}},i*.12);
+  for(let i=0;i<3;i++)Fx.rosa(x0+(i-1)*40,()=>{const n=+$('#conteo').dataset.n+1||1;$('#conteo').dataset.n=n;$('#conteo').textContent=n;$('#btnFlor').setAttribute('aria-label','Flor: '+(n===1?'1 flor en la calle':n+' flores en la calle'));if(!i)Esc.saludar(1);if(n>=10&&!ramoDado){ramoDado=true;setTimeout(entregarRamo,500);}},i*.12);
 }
 function muestra(i){
   const igual=muestraId===i;
@@ -269,7 +270,7 @@ function cuadro(){
         while(kar.i<kar.p.length&&t>=kar.p[kar.i].b){const w=kar.p[kar.i++];w.el.style.setProperty('--w',1);w.el.classList.add('ok');}
         const w=kar.p[kar.i];if(w&&t>=w.a)w.el.style.setProperty('--w',((t-w.a)/(w.b-w.a)).toFixed(3));
       }
-      $('#avance').style.width=acotar(t/arr.fin*100,0,100).toFixed(1)+'%';
+      $('#avance').style.width=acotar(t/arr.fin*100,0,100).toFixed(1)+'%';$('#rpT').textContent=mmss(Math.min(t,arr.fin));
     }
     const tpt=cancion.lider==='tpt';
     while(iVis<arr.vis.length&&arr.vis[iVis].t<=t){
@@ -383,10 +384,24 @@ const lanzarFuegos=()=>Fuego(3);
 $('#btnFuegos').addEventListener('click',lanzarFuegos);
 $('#btnFuegos2').addEventListener('click',lanzarFuegos);
 $('#btnAplauso').addEventListener('click',()=>{Au.aplaudir();Fx.petalos(26);[0,1,2,3,4].forEach(k=>Esc.saludar(k));});
-$('#btnSonido').addEventListener('click',e=>{
-  const b=e.currentTarget,mudo=b.getAttribute('aria-pressed')!=='true';
-  b.setAttribute('aria-pressed',mudo);b.setAttribute('aria-label',mudo?'Activar la música':'Silenciar la música');Au.silenciar(mudo);
+function sonido(mudo){
+  ['#btnSonido','#btnSonido2'].forEach(q=>{const b=$(q);b.setAttribute('aria-pressed',mudo);b.setAttribute('aria-label',mudo?'Activar la música':'Silenciar la música');});
+  Au.silenciar(mudo);
+}
+['#btnSonido','#btnSonido2'].forEach(q=>$(q).addEventListener('click',e=>sonido(e.currentTarget.getAttribute('aria-pressed')!=='true')));
+function pausa(b){
+  if(!corriendo||modo!=='cancion')return;
+  const bt=$('#btnPausa');
+  bt.setAttribute('aria-pressed',b);bt.setAttribute('aria-label',b?'Seguir con la serenata':'Pausar la serenata');
+  app.dataset.pausa=b?'1':'0';Au.pausar(b);
+}
+$('#btnPausa').addEventListener('click',()=>pausa($('#btnPausa').getAttribute('aria-pressed')!=='true'));
+document.addEventListener('keydown',e=>{
+  if(e.code!=='Space'||app.dataset.estado!=='canta')return;
+  const t=e.target;if(t&&/^(INPUT|TEXTAREA)$/.test(t.tagName))return;
+  e.preventDefault();if(t&&t.tagName==='BUTTON'&&t.id!=='btnPausa')return;pausa($('#btnPausa').getAttribute('aria-pressed')!=='true');
 });
+const mmss=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)Au.despertar();});
 window.addEventListener('hashchange',()=>{
   const h=location.hash.slice(1);

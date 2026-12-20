@@ -1,5 +1,6 @@
 /* ---------- audio: cuerdas, trompetas y percusión sintetizadas en el navegador ---------- */
 const Au=(()=>{
+  let enPausa=false;
   let ctx=null,an=null,datosAn=null,salida,puerta,bus,sesion=null,ruido,pans={},cache={},cola=[],iCola=0,t0=0,reloj=null,lider='req',p0=0,grillos=null;
   const NIVEL={req:.5,gtr:.2,bajo:.62};
   const TIMBRE={req:{r:.0042,t60:3,seg:2,ciclo:.16,arm:14},gtr:{r:.0065,t60:3.6,seg:2.4,ciclo:.2,arm:10},bajo:{r:.0105,t60:3,seg:2,ciclo:.3,arm:7}};
@@ -121,7 +122,7 @@ const Au=(()=>{
     if(ctx&&sesion){const s=sesion;s.gain.setTargetAtTime(0,ctx.currentTime,.06);setTimeout(()=>{try{s.disconnect();}catch(e){}},600);sesion=null;}
   }
   function empezar(arr,cancion,retraso,amortiguado){
-    crear();
+    enPausa=false;crear();
     p0=performance.now()/1000+retraso;
     if(!ctx)return;
     if(ctx.resume)ctx.resume();
@@ -146,6 +147,8 @@ const Au=(()=>{
   return {
     empezar,parar,
     tiempo:()=>ctx?ctx.currentTime-t0-(ctx.outputLatency||ctx.baseLatency||0):performance.now()/1000-p0,
+    pausar:b=>{enPausa=!!b;if(ctx&&ctx.state!=='closed'){if(b){if(ctx.suspend)ctx.suspend();}else if(ctx.resume)ctx.resume();}},
+    get enPausa(){return enPausa;},
     silenciar:b=>{if(ctx)salida.gain.setTargetAtTime(b?0:.95,ctx.currentTime,.05);},
     aplaudir:()=>{if(!ctx||!sesion)return;const t=ctx.currentTime+.05;for(let i=0;i<110;i++){const x=Math.random();soplo(t+3.6*Math.pow(x,.8),900+Math.random()*900,'bandpass',1.1,(.03+.05*Math.random())*(1-x*.6),.002,.11,(Math.random()*2-1)*.8);}},
     preparar:()=>{if(crear()&&ctx.state!=='running'&&ctx.resume)ctx.resume();return !!ctx;},
@@ -159,7 +162,7 @@ const Au=(()=>{
       return Math.min(1,s/8/190);
     },
     cohete:()=>{if(!ctx||!sesion)return;const t=ctx.currentTime+.02;soplo(t,1200,'bandpass',3,.05,.01,.55,0);soplo(t+.55,260,'lowpass',.8,.2,.003,.35,0);soplo(t+.55,5200,'highpass',.6,.05,.003,.6,.3);},
-    despertar:()=>{if(ctx&&ctx.state!=='running'&&ctx.resume)ctx.resume();},
+    despertar:()=>{if(!enPausa&&ctx&&ctx.state!=='running'&&ctx.resume)ctx.resume();},
     get ctx(){return ctx;},get salida(){return salida;}
   };
 })();
