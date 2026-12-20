@@ -1,0 +1,127 @@
+<main class="app" id="app" data-estado="invita">
+<section class="escena" id="escena">
+<svg class="lienzo" id="svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista desde tu balcón: tres músicos de sombrero tocan en la calle empedrada, bajo un farol y la luna llena.">
+<defs>
+  <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090722"/><stop offset=".55" stop-color="#1c1658"/><stop offset="1" stop-color="#5a2f86"/></linearGradient>
+  <radialGradient id="gLuna"><stop offset="0" stop-color="#fff2c9" stop-opacity=".5"/><stop offset="1" stop-color="#fff2c9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gFarol"><stop offset="0" stop-color="#ffc35c" stop-opacity=".8"/><stop offset="1" stop-color="#ffc35c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gCharco"><stop offset="0" stop-color="#ffb85a" stop-opacity=".55"/><stop offset=".6" stop-color="#ff9a4a" stop-opacity=".18"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gCalle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2260"/><stop offset="1" stop-color="#0f0c2c"/></linearGradient>
+</defs>
+<rect width="800" height="520" fill="url(#gCielo)"/>
+<g id="estrellas"></g>
+<circle cx="585" cy="118" r="125" fill="url(#gLuna)"/>
+<circle cx="585" cy="118" r="52" fill="#fff3cf"/>
+<circle cx="566" cy="104" r="9" fill="#f1dfae"/><circle cx="602" cy="136" r="13" fill="#f1dfae"/><circle cx="608" cy="98" r="5" fill="#f1dfae"/>
+<g class="nube" fill="#8f7fd6" opacity=".17"><ellipse cx="180" cy="110" rx="90" ry="14"/><ellipse cx="240" cy="98" rx="60" ry="12"/></g>
+<g class="nube lenta" fill="#8f7fd6" opacity=".13"><ellipse cx="660" cy="196" rx="110" ry="12"/></g>
+<g fill="#140f3c">
+  <path d="M0,262 Q120,222 260,250 T520,236 T800,252 V300 H0Z"/>
+  <rect x="62" y="168" width="30" height="110"/><path d="M58,168 L77,138 L96,168Z"/><rect x="75.5" y="120" width="3" height="20"/><rect x="70" y="126" width="14" height="3"/>
+  <path d="M104,262 A46,46 0 0 1 196,262Z"/><rect x="143" y="200" width="14" height="18"/><rect x="148.5" y="182" width="3" height="20"/><rect x="143" y="188" width="14" height="3"/>
+</g>
+<g id="casas">
+  <rect x="0" y="262" width="250" height="210" fill="#43204f"/><rect x="0" y="262" width="250" height="10" fill="#5d3470"/><rect x="0" y="442" width="250" height="30" fill="#331840"/>
+  <path d="M40,472 V402 a30,30 0 0 1 60,0 V472Z" fill="#132c3a"/>
+  <rect x="250" y="236" width="310" height="236" fill="#1c3f5c"/><rect x="250" y="236" width="310" height="11" fill="#2a5b7e"/><rect x="250" y="442" width="310" height="30" fill="#153147"/>
+  <path d="M375,472 V404 a30,30 0 0 1 60,0 V472Z" fill="#0f2233"/>
+  <rect x="560" y="282" width="240" height="190" fill="#5b2b3c"/><rect x="560" y="282" width="240" height="10" fill="#7a3d52"/><rect x="560" y="442" width="240" height="30" fill="#48212f"/>
+  <path d="M708,472 V408 a30,30 0 0 1 60,0 V472Z" fill="#2a1420"/>
+  <g id="ventanas"></g>
+  <g id="bugambilia"><circle cx="548" cy="246" r="20" fill="#9c2a66"/><circle cx="528" cy="252" r="15" fill="#c7357a"/><circle cx="556" cy="270" r="17" fill="#c7357a"/><circle cx="540" cy="284" r="12" fill="#e04f93"/><circle cx="552" cy="300" r="11" fill="#9c2a66"/><circle cx="546" cy="318" r="8" fill="#c7357a"/><circle cx="536" cy="238" r="9" fill="#e04f93"/><circle cx="560" cy="252" r="8" fill="#e04f93"/><circle cx="549" cy="334" r="5" fill="#e04f93"/></g>
+  <g id="gato" fill="#080618"><ellipse cx="318" cy="226" rx="15" ry="11"/><circle cx="304" cy="214" r="8"/><path d="M298,210 l2,-9 l6,6z M306,207 l5,-8 l3,9z"/><path class="cola" d="M331,230 q16,2 14,-16" fill="none" stroke="#080618" stroke-width="4" stroke-linecap="round"/><circle cx="301.5" cy="213.5" r="1.2" fill="#ffd95e"/><circle cx="306.5" cy="213.5" r="1.2" fill="#ffd95e"/></g>
+</g>
+<g id="tendedero"></g>
+<rect x="0" y="470" width="800" height="18" fill="#3a3070"/>
+<rect x="0" y="486" width="800" height="314" fill="url(#gCalle)"/>
+<g id="empedrado"></g>
+<ellipse cx="340" cy="612" rx="310" ry="125" fill="url(#gCharco)"/>
+<g id="farol">
+  <circle class="farol-luz" cx="205" cy="296" r="115" fill="url(#gFarol)"/>
+  <rect x="201" y="318" width="8" height="170" fill="#0a0820"/><path d="M193,488 h24 l-4,-14 h-16z M191,318 h28 l-5,-8 h-18z" fill="#0a0820"/>
+  <path d="M192,310 L196,278 H214 L218,310Z" fill="#ffd78a" stroke="#0a0820" stroke-width="3"/><path d="M190,278 H220 L205,262Z" fill="#0a0820"/><path d="M205,278 V310" stroke="#0a0820" stroke-width="2"/>
+</g>
+<g class="globo" id="globo"><path d="M470,238 h112 a12,12 0 0 1 12,12 v22 a12,12 0 0 1 -12,12 h-78 l-14,16 l2,-16 h-22 a12,12 0 0 1 -12,-12 v-22 a12,12 0 0 1 12,-12z" fill="#fff1d6" stroke="#0d0b2b" stroke-width="2.5"/><text x="526" y="268" text-anchor="middle">¡Otra, otra!</text></g>
+<g id="musicos"></g>
+<g id="barandal"></g>
+<g transform="translate(150 668)">
+  <g fill="#256b48"><circle cx="-16" cy="-58" r="13"/><circle cx="6" cy="-66" r="15"/><circle cx="22" cy="-54" r="11"/><circle cx="-4" cy="-52" r="12"/></g>
+  <g fill="#ff3f8e"><circle cx="-18" cy="-74" r="8"/><circle cx="8" cy="-84" r="9"/><circle cx="25" cy="-68" r="7"/></g>
+  <g fill="#ffd2e4"><circle cx="-18" cy="-74" r="2.5"/><circle cx="8" cy="-84" r="2.8"/><circle cx="25" cy="-68" r="2.2"/></g>
+  <path d="M-26,-40 H26 L20,0 H-20Z" fill="#b5532a"/><rect x="-29" y="-46" width="58" height="9" rx="3" fill="#cf6a3a"/><path d="M-22,-22 H22" stroke="#fff1d6" stroke-width="5" stroke-dasharray="6 4"/>
+</g>
+<g transform="translate(652 668)">
+  <g fill="#256b48"><circle cx="-18" cy="-56" r="12"/><circle cx="2" cy="-64" r="15"/><circle cx="20" cy="-56" r="12"/></g>
+  <g fill="#ffb62e"><circle cx="-20" cy="-72" r="9"/><circle cx="3" cy="-82" r="10"/><circle cx="22" cy="-72" r="8"/></g>
+  <g fill="#ff8a1f"><circle cx="-20" cy="-72" r="4"/><circle cx="3" cy="-82" r="4.5"/><circle cx="22" cy="-72" r="3.5"/></g>
+  <path d="M-26,-40 H26 L20,0 H-20Z" fill="#1d6fa8"/><rect x="-29" y="-46" width="58" height="9" rx="3" fill="#2b86c4"/><path d="M-22,-22 H22" stroke="#fff1d6" stroke-width="5" stroke-dasharray="2 5" stroke-linecap="round"/>
+</g>
+</svg>
+<canvas class="fx" id="fx"></canvas>
+<div class="puertas" id="puertas" aria-hidden="true"><div class="hoja izq"><i></i></div><div class="hoja der"><i></i></div></div>
+<div class="hud">
+  <span class="marca">Serenata Digital</span>
+  <button class="redondo" id="btnSonido" type="button" aria-pressed="false" aria-label="Silenciar la música" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="ondas" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="tache" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+</div>
+<p class="pista fuera" id="pista">Toca la calle para lanzarles una flor</p>
+</section>
+
+<section class="cancionero" id="panel">
+<svg class="picado" aria-hidden="true"><defs><path id="pf" fill-rule="evenodd" d="M2,3H44V22q-3.5,7-7,0q-3.5,7-7,0q-3.5,7-7,0q-3.5,7-7,0q-3.5,7-7,0q-3.5,7-7,0ZM23,8l4.5,4.5L23,17l-4.5-4.5ZM8,9.5a2.3,2.3 0 1,0 4.6,0a2.3,2.3 0 1,0-4.6,0M33.4,9.5a2.3,2.3 0 1,0 4.6,0a2.3,2.3 0 1,0-4.6,0M8,17a2.3,2.3 0 1,0 4.6,0a2.3,2.3 0 1,0-4.6,0M33.4,17a2.3,2.3 0 1,0 4.6,0a2.3,2.3 0 1,0-4.6,0"/><pattern id="pp" width="230" height="34" patternUnits="userSpaceOnUse"><path d="M0,3.5H230" stroke="#d9c7a3" stroke-width="1"/><use href="#pf" x="0" fill="#ff3f8e"/><use href="#pf" x="46" fill="#ffb62e"/><use href="#pf" x="92" fill="#22c9b7"/><use href="#pf" x="138" fill="#9a6bff"/><use href="#pf" x="184" fill="#7bdc58"/></pattern></defs><rect width="100%" height="34" fill="url(#pp)"/></svg>
+
+<div class="vista" data-vista="invita">
+  <p class="ceja">Serenata digital</p>
+  <h1 class="rotulo" id="invTitulo">Te trajeron serenata</h1>
+  <p class="sub">Sube el volumen y asómate al balcón.</p>
+  <div class="fila">
+    <button class="boton" id="btnAbrir" type="button">Abrir el balcón</button>
+    <button class="enlace" type="button" data-ir="crear">Regalar una serenata</button>
+  </div>
+</div>
+
+<div class="vista" data-vista="canta" hidden>
+  <p class="ceja" id="cantaCeja">♪</p>
+  <div class="estrofa" id="estrofa" aria-live="polite"></div>
+  <div class="avance" aria-hidden="true"><b id="avance"></b></div>
+  <div class="fila">
+    <button class="boton rosa chico" id="btnFlor" type="button">Lanzar una flor</button>
+    <span class="conteo" id="conteo"></span>
+  </div>
+</div>
+
+<div class="vista" data-vista="fin" hidden>
+  <p class="ceja">Fin de la serenata</p>
+  <h2 class="rotulo" id="finFirma">Con cariño</h2>
+  <p class="nota" id="finNota" hidden></p>
+  <div class="fila">
+    <button class="boton" id="btnOtra" type="button">¡Otra, otra!</button>
+    <button class="enlace" type="button" data-ir="crear">Regalar una serenata</button>
+  </div>
+</div>
+
+<div class="vista" data-vista="crear" hidden>
+  <p class="ceja">Regala una serenata</p>
+  <h2 class="rotulo">Arma la tuya</h2>
+  <form class="forma" id="forma" autocomplete="off">
+    <div class="par">
+      <label class="campo"><span>¿Para quién?</span><input type="text" id="fPara" maxlength="30" placeholder="Su nombre"></label>
+      <label class="campo"><span>¿De parte de quién?</span><input type="text" id="fDe" maxlength="30" placeholder="Tu nombre o apodo"></label>
+    </div>
+    <fieldset class="campo"><legend>Ocasión</legend><div class="chips" id="fOcasion"></div></fieldset>
+    <fieldset class="campo"><legend>Canción</legend><div class="chips tarjetas" id="fCancion"></div></fieldset>
+    <label class="campo"><span>Tu mensaje <span id="fCuenta" class="conteo"></span></span><textarea id="fMsg" maxlength="220" rows="3" placeholder="Escribe lo que le quieres decir…"></textarea></label>
+    <div class="fila">
+      <button class="boton" type="submit">Crear enlace</button>
+      <button class="enlace" type="button" id="btnProbar">Ver cómo queda</button>
+      <button class="enlace" type="button" id="btnVolver">Volver</button>
+    </div>
+    <div class="resultado" id="resultado" hidden>
+      <input type="text" id="fEnlace" readonly aria-label="Enlace de tu serenata">
+      <p id="fAviso"></p>
+    </div>
+  </form>
+</div>
+</section>
+</main>

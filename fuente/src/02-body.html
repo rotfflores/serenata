@@ -1,0 +1,121 @@
+<main class="app" id="app" data-estado="invita">
+<div class="encuadre">
+  <div class="mundo" id="mundo">
+    <svg class="lienzo" id="svg" viewBox="-200 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista desde tu balcón: un trío de mariachi toca en la calle empedrada, bajo un farol, papel picado y la luna llena."></svg>
+    <canvas class="fx" id="fx"></canvas>
+    <div class="vineta"></div>
+  </div>
+</div>
+<div class="grano" aria-hidden="true"></div>
+
+<div class="puertas" id="puertas" aria-hidden="true">
+  <div class="hoja izq"><div class="cristal-p"></div><div class="tablero"></div><i></i></div>
+  <div class="hoja der"><div class="cristal-p"></div><div class="tablero"></div><i></i></div>
+  <div class="rendija"></div>
+</div>
+
+<header class="hud">
+  <span class="marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5-.7-5.6-4.9-9.8-10.5-10.5C7.1 11.3 11.3 7.1 12 1.5z"/></svg>Serenata Digital</span>
+  <div class="acciones">
+    <button class="redondo" id="btnSonido" type="button" aria-pressed="false" aria-label="Silenciar la música" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="ondas" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="tache" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="postal" aria-hidden="true"><span class="o" id="poKick">Amor</span><b id="poNombre">Para alguien especial</b><small id="poDe"></small></div>
+
+<section class="vista v-invita" aria-label="Portada">
+  <p class="ceja" id="invCeja">Una serenata para ti</p>
+  <h1 class="titulo" id="invTitulo">Te trajeron <em>serenata</em></h1>
+  <p class="sub" id="invSub">Sube el volumen y abre el balcón.</p>
+  <div class="pista-doble">
+    <button class="btn grande pulso" id="btnAbrir" type="button">Abrir el balcón</button>
+    <div class="desliza" aria-hidden="true">
+      <svg viewBox="0 0 40 14"><path d="M2 7h34M30 2l6 5-6 5"/></svg><span>o desliza las puertas</span><svg viewBox="0 0 40 14"><path d="M2 7h34M30 2l6 5-6 5"/></svg>
+    </div>
+    <button class="enlace" type="button" data-ir="crear">Regalar una serenata</button>
+  </div>
+</section>
+
+<section class="vista v-canta" aria-label="Serenata en curso">
+  <span class="etiqueta"><i></i><span id="cantaCeja">Serenata</span></span>
+  <div class="letra" id="letra" aria-live="polite"></div>
+  <div class="controles">
+    <button class="btn vidrio chico" id="btnFlor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v8M12 18c2-2 4-2 6-1"/></svg>Lanzar flor</button>
+    <button class="btn vidrio chico" id="btnFuegos" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M5.6 18.4l3.5-3.5M14.9 9.1l3.5-3.5"/></svg>Fuegos</button>
+    <button class="btn vidrio chico" id="btnCarta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>Carta</button>
+    <button class="btn vidrio chico" id="btnAplauso" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11l3-6 4 7M11 14l4-5 3 3-4 7-5 1-3-5z"/></svg>Aplaudir</button>
+    <span class="conteo" id="conteo"></span>
+  </div>
+  <div class="avance" aria-hidden="true"><b id="avance"></b></div>
+</section>
+<p class="consejo fuera" id="pista">Toca la calle para lanzar flores. Arrastra para mirar.</p>
+
+<section class="vista v-fin" aria-label="Fin de la serenata">
+  <div class="tarjeta">
+    <p class="ceja">Fin de la serenata</p>
+    <button class="btn vidrio" id="btnLeer" type="button">Leer la carta</button>
+    <div class="fila">
+      <button class="btn" id="btnOtra" type="button">Otra vez</button>
+      <button class="btn vidrio" id="btnFuegos2" type="button">Fuegos</button>
+      <button class="enlace" type="button" data-ir="crear">Regalar una serenata</button>
+    </div>
+  </div>
+</section>
+
+<section class="capa-carta" id="capaCarta" aria-label="Carta" hidden>
+  <div class="carta-sola">
+    <div class="sobre" id="sobre"><span class="sobre-cuerpo"><span class="solapa"></span><span class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span></div>
+    <div class="hoja-carta" id="hojaCarta" hidden>
+      <button class="cerrar-carta" id="btnCerrarCarta" type="button" aria-label="Cerrar la carta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <p class="c-para" id="cartaPara">Para ti:</p>
+      <div class="c-texto" id="cartaTexto"></div>
+      <p class="c-firma" id="finFirma">Con cariño</p>
+    </div>
+  </div>
+</section>
+
+<section class="vista v-crear" aria-label="Crear tu serenata">
+  <div class="cab"><h2>Tu serenata</h2><button class="redondo" id="btnVolver" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <form class="cuerpo" id="forma" autocomplete="off">
+    <fieldset class="paso"><legend><b>1</b>¿Qué se celebra?</legend><div class="ocasiones" id="fOcasion"></div></fieldset>
+    <div class="paso">
+      <p class="rot"><b>2</b>Para quién</p>
+      <div class="dos">
+        <label class="campo"><span>Su nombre</span><input type="text" id="fPara" maxlength="30" placeholder="Marisol"></label>
+        <label class="campo"><span>De parte de</span><input type="text" id="fDe" maxlength="30" placeholder="Tu nombre"></label>
+      </div>
+    </div>
+    <div class="paso">
+      <p class="rot"><b>3</b>Tu mensaje<small id="fCuenta"></small></p>
+      <div class="ideas" id="ideas" aria-label="Ideas de mensaje"></div>
+      <label class="campo"><textarea id="fMsg" maxlength="220" rows="3" aria-label="Tu mensaje" placeholder="Escribe lo que le quieres decir…"></textarea></label>
+    </div>
+    <fieldset class="paso"><legend><b>4</b>La canción</legend><div class="canciones" id="fCancion"></div></fieldset>
+    <div class="paso">
+      <p class="rot"><b>5</b>Carta para el final<small id="fCuentaC"></small></p>
+      <label class="campo"><textarea id="fCarta" maxlength="600" rows="5" aria-label="Carta para el final" placeholder="Se abre como un sobre cuando termina la canción. Si la dejas vacía, la carta lleva tu mensaje."></textarea></label>
+    </div>
+  </form>
+  <div class="pie">
+    <button class="btn vidrio" id="btnProbar" type="button">Ver cómo queda</button>
+    <button class="btn" id="btnCrear" type="submit" form="forma">Crear enlace</button>
+  </div>
+</section>
+
+<section class="vista v-listo" aria-label="Serenata lista">
+  <div class="cab"><h2>Lista para enviar</h2><button class="redondo" id="btnEditar" type="button" aria-label="Editar la serenata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg></button></div>
+  <div class="cuerpo listo-cuerpo">
+    <span class="ok-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <p class="aviso" id="fResumen"></p>
+    <div class="enlace-caja"><input type="text" id="fEnlace" readonly aria-label="Enlace de tu serenata"></div>
+    <p class="aviso" id="fAviso"></p>
+  </div>
+  <div class="pie">
+    <button class="btn" id="btnCopiar" type="button">Copiar enlace</button>
+    <a class="btn wa" id="btnWa" target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a>
+    <button class="btn vidrio" id="btnVerLista" type="button">Ver cómo queda</button>
+  </div>
+</section>
+</main>
