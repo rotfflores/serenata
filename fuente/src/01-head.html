@@ -79,26 +79,55 @@ h1,h2,h3,p{margin:0}
 .puertas.arrastra{cursor:grabbing}
 .hoja{position:absolute;top:0;bottom:0;width:50.6%;transition:filter .2s;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.35),transparent 12%,transparent 88%,rgba(0,0,0,.45)),
-    repeating-linear-gradient(90deg,rgba(255,220,170,.035) 0 2px,transparent 2px 9px),
-    linear-gradient(180deg,#2c1a2e,#1b0f1f 60%,#120a16);
-  box-shadow:inset 0 0 0 1px rgba(255,220,170,.12),inset 0 0 90px #000d;filter:brightness(calc(1 - var(--p) * .5))}
+    linear-gradient(90deg,rgba(0,0,0,.45),transparent 9%,transparent 91%,rgba(0,0,0,.55)),
+    repeating-linear-gradient(91deg,rgba(255,200,140,.035) 0 1px,transparent 1px 6px,rgba(0,0,0,.06) 6px 7px,transparent 7px 13px),
+    radial-gradient(140% 60% at 50% 100%,rgba(255,150,70,.10),transparent 60%),
+    linear-gradient(180deg,#3b1f17,#2a140e 55%,#1a0b08);
+  box-shadow:inset 0 0 0 1px rgba(255,210,150,.14),inset 0 0 0 9px #1a0a07,inset 0 0 0 10px rgba(255,200,130,.12),inset 0 0 90px #000c;filter:brightness(calc(1 - var(--p) * .5))}
 .hoja.izq{left:0;transform-origin:0 50%;transform:rotateY(calc(var(--p) * -88deg))}
 .hoja.der{right:0;transform-origin:100% 50%;transform:rotateY(calc(var(--p) * 88deg))}
+/* vidrio esmerilado: afuera se ve la luz del farol y las sombras de los mariachis */
 .hoja .cristal-p{position:absolute;inset:6% 11% 38% 11%;border-radius:999px 999px 6px 6px;overflow:hidden;
-  border:7px solid #0d0710;box-shadow:0 0 0 1px rgba(255,200,130,.22),inset 0 0 40px #000b;
-  background:linear-gradient(160deg,rgba(255,200,140,.16),rgba(255,160,100,.05) 40%,rgba(120,80,200,.12));
-  backdrop-filter:blur(3px) brightness(1.7) saturate(1.5);-webkit-backdrop-filter:blur(3px) brightness(1.7) saturate(1.5)}
-.hoja .tablero::before{content:"";position:absolute;inset:14% 12%;border:1px solid rgba(255,200,130,.2);border-radius:4px}
-.hoja .cristal-p::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent 48%,#0d0710 48% 52%,transparent 52%),linear-gradient(180deg,transparent 33%,#0d0710 33% 36%,transparent 36% 66%,#0d0710 66% 69%,transparent 69%)}
+  border:7px solid #170906;box-shadow:0 0 0 1px rgba(255,200,130,.28),0 0 0 4px #2a130c,0 0 0 5px rgba(255,200,130,.14),inset 0 0 40px #0009;
+  background:
+    radial-gradient(70% 45% at 50% 100%,color-mix(in srgb,var(--luz) 70%,transparent),transparent 75%),
+    radial-gradient(28% 18% at 30% 22%,rgba(255,240,210,.35),transparent 70%),
+    linear-gradient(180deg,#1d1838,#3a2340 55%,#6a3a2c)}
+.hoja.der .cristal-p{background:
+    radial-gradient(70% 45% at 50% 100%,color-mix(in srgb,var(--luz) 70%,transparent),transparent 75%),
+    linear-gradient(180deg,#1d1838,#3a2340 55%,#6a3a2c)}
+.hoja .cristal-p::before{content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,transparent 48%,#170906 48% 52%,transparent 52%),linear-gradient(180deg,transparent 33%,#170906 33% 36%,transparent 36% 66%,#170906 66% 69%,transparent 69%)}
+.hoja .cristal-p::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 42%,transparent 50%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.04) 0 1px,transparent 1.5px) 0 0/4px 4px}
+.sombras{position:absolute;inset:0;width:100%;height:100%;fill:#120812;opacity:.82;filter:blur(1.6px)}
+.sombras .gui{stroke:#120812;stroke-width:2.4;stroke-linecap:round;fill:none}
+.sombras .mar{transform-box:fill-box;transform-origin:50% 100%;animation:mece 2.6s ease-in-out infinite}
+.sombras .m2{animation-delay:-1.3s}.sombras .m3{animation-delay:-.6s;transform:translateX(-6px)}.sombras .m4{animation-delay:-1.9s}
+@keyframes mece{0%,100%{rotate:-2.2deg}50%{rotate:2.2deg}}
+.hoja.der .sombras{transform:scaleX(-1)}
+.hoja .tablero::before{content:"";position:absolute;inset:14% 12%;border:1px solid rgba(255,200,130,.2);border-radius:4px;box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 6px rgba(255,200,130,.08)}
 .hoja.izq .cristal-p{inset-inline-end:7%}.hoja.der .cristal-p{inset-inline-start:7%}
-.hoja .tablero{position:absolute;inset:66% 11% 5% 11%;border:1px solid rgba(255,200,130,.14);border-radius:6px;
-  background:linear-gradient(135deg,rgba(255,200,130,.06),rgba(0,0,0,.18));box-shadow:inset 0 0 24px #0008}
-.hoja i{position:absolute;top:79%;width:10px;height:56px;border-radius:6px;background:linear-gradient(90deg,#ffe3a1,#c08a2a 60%,#7a5314);box-shadow:0 3px 8px #000a}
-.hoja.izq i{right:3.5%}.hoja.der i{left:3.5%}
+.hoja .tablero{position:absolute;inset:66% 11% 5% 11%;border-radius:6px;
+  background:radial-gradient(60% 50% at 50% 50%,rgba(255,200,130,.07),transparent),linear-gradient(135deg,rgba(255,200,130,.08),rgba(0,0,0,.25));
+  box-shadow:inset 2px 2px 0 rgba(255,210,160,.12),inset -2px -2px 0 rgba(0,0,0,.45),inset 0 0 24px #000a,0 0 0 1px rgba(0,0,0,.4)}
+.hoja.izq .tablero{inset-inline-end:7%}.hoja.der .tablero{inset-inline-start:7%}
+/* aldabas de hierro con aro dorado */
+.hoja i{position:absolute;top:79%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#4a2a10 0 34%,#d9a441 36% 46%,#7a5314 60%,#2a170a 70%);box-shadow:0 3px 8px #000c}
+.hoja i::after{content:"";position:absolute;left:50%;top:70%;width:30px;height:34px;margin-left:-15px;border-radius:50%;border:3.5px solid #c99536;border-top-color:#ffe3a1;box-shadow:0 4px 8px #000a;transform-origin:50% 0;animation:aldaba 5.4s ease-in-out infinite}
+@keyframes aldaba{0%,86%,100%{rotate:0deg}90%{rotate:9deg}94%{rotate:-6deg}97%{rotate:3deg}}
+.hoja.izq i{right:5.5%}.hoja.der i{left:5.5%}
 .rendija{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;pointer-events:none;
-  background:linear-gradient(180deg,transparent,var(--luz) 30%,var(--luz) 70%,transparent);box-shadow:0 0 22px 6px color-mix(in srgb,var(--luz) 55%,transparent);opacity:calc(.75 - var(--p) * 1.4);animation:late 3.2s ease-in-out infinite}
+  background:linear-gradient(180deg,transparent,var(--luz) 25%,#fff3d6 55%,var(--luz) 80%,transparent);box-shadow:0 0 26px 8px color-mix(in srgb,var(--luz) 55%,transparent);
+  opacity:calc(min(1,.7 + var(--p) * 8) - max(0,var(--p) - .25) * 2.2);animation:late 3.2s ease-in-out infinite}
+/* luz que se cuela por debajo de la puerta */
+.umbral{position:absolute;left:0;right:0;bottom:0;height:16%;pointer-events:none;background:radial-gradient(55% 100% at 50% 100%,color-mix(in srgb,var(--luz) 38%,transparent),transparent 70%);opacity:calc(1 - var(--p) * 2.5);animation:late 3.2s ease-in-out infinite}
+/* notas que se escapan por la rendija */
+.notas{position:absolute;left:50%;bottom:22%;width:0;height:0;pointer-events:none;opacity:calc(1 - var(--p) * 3)}
+.notas span{position:absolute;left:-.4em;top:0;font:400 1.5rem/1 Georgia,serif;color:var(--oro);text-shadow:0 0 12px var(--luz);opacity:0;animation:nota 6s ease-out infinite}
+.notas span:nth-child(2){animation-delay:-1.2s;--dx:-46px}.notas span:nth-child(3){animation-delay:-2.4s;--dx:38px}.notas span:nth-child(4){animation-delay:-3.6s;--dx:-22px;font-size:1.1rem}.notas span:nth-child(5){animation-delay:-4.8s;--dx:54px}
+@keyframes nota{0%{opacity:0;transform:translate(0,0) scale(.6) rotate(-10deg)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,24px),-46vh) scale(1.1) rotate(12deg)}}
+/* golpe de luz al abrir */
+.fulgor{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 60% at 50% 55%,color-mix(in srgb,var(--luz) 70%,#fff),transparent 70%);mix-blend-mode:screen;opacity:calc(var(--p) * (1 - var(--p)) * 2.2)}
 @keyframes late{0%,100%{filter:brightness(.8)}50%{filter:brightness(1.3)}}
 
 /* ---------- barra superior ---------- */
@@ -139,11 +168,17 @@ h1,h2,h3,p{margin:0}
 .v-invita,.v-canta,.puertas,.mundo,.v-fin .ceja{user-select:none;-webkit-user-select:none}
 .v-invita *{pointer-events:none}
 .v-invita button{pointer-events:auto}
-.v-invita::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 46% at 50% 50%,rgba(8,4,16,.78),transparent 72%)}
+.v-invita::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(62% 44% at 50% 50%,rgba(10,4,6,.82),rgba(10,4,6,.35) 70%,transparent 90%)}
 .ceja{font:600 .74rem/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
 .titulo{font:400 clamp(2.3rem,7.2vw + .6rem,5.4rem)/1.02 var(--f-disp);text-wrap:balance;max-width:14ch;text-shadow:0 4px 40px #000c,0 0 60px color-mix(in srgb,var(--ac) 35%,transparent);overflow-wrap:anywhere}
 .titulo em{font-style:normal;background:linear-gradient(100deg,var(--oro),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{max-width:30ch;color:var(--marfil-2);font-size:1.02rem;text-wrap:balance}
+.sub{max-width:30ch;color:var(--marfil-2);font-size:1.02rem;text-wrap:balance;margin:0}
+.de-parte{margin:-.3rem 0 0;font:italic 400 clamp(1.15rem,2.4vw + .5rem,1.6rem)/1.2 var(--f-verso);color:var(--marfil);text-shadow:0 2px 18px #000c;overflow-wrap:anywhere;max-width:22ch}
+.de-parte::before,.de-parte::after{content:"";display:inline-block;width:1.4rem;height:1px;margin:0 .6rem;vertical-align:.35em;background:var(--oro);opacity:.7}
+.v-invita .regalar{position:absolute;bottom:max(1.1rem,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:.85rem;padding:.6rem .9rem;border-radius:999px;background:rgba(14,8,26,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;border:1px solid var(--borde)}
+.v-invita .titulo,.v-invita .ceja,.v-invita .de-parte,.v-invita .sub,.v-invita .pista-doble{animation:entra .9s cubic-bezier(.2,.7,.2,1) both}
+.v-invita .titulo{animation-delay:.12s}.v-invita .de-parte{animation-delay:.3s}.v-invita .sub{animation-delay:.42s}.v-invita .pista-doble{animation-delay:.6s}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pista-doble{display:flex;flex-direction:column;align-items:center;gap:.75rem;margin-top:.4rem}
 .desliza{display:flex;align-items:center;gap:.6rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marfil-2)}
 .desliza svg{width:2.6rem;height:.9rem;stroke:var(--oro);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:flecha 2.2s ease-in-out infinite}
@@ -264,7 +299,8 @@ a.btn{display:inline-block;text-decoration:none;text-align:center}
 .app[data-estado="crear"] .puertas,.app[data-estado="listo"] .puertas{pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){
-  .estrella,.nube,.farol-luz,.cola,.bandera,.cabeza.saluda,.grano,.rendija,.foco,.btn.pulso::after,.desliza svg,.letra .lin{animation:none}
+  .estrella,.nube,.farol-luz,.cola,.bandera,.cabeza.saluda,.grano,.rendija,.foco,.btn.pulso::after,.desliza svg,.letra .lin,.umbral,.sombras .mar,.hoja i::after,.v-invita *{animation:none}
+  .notas{display:none}
   .encuadre{transition-duration:.01s}
 }
 /* carta del final */

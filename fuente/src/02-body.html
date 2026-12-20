@@ -9,9 +9,12 @@
 <div class="grano" aria-hidden="true"></div>
 
 <div class="puertas" id="puertas" aria-hidden="true">
-  <div class="hoja izq"><div class="cristal-p"></div><div class="tablero"></div><i></i></div>
-  <div class="hoja der"><div class="cristal-p"></div><div class="tablero"></div><i></i></div>
+  <div class="hoja izq"><div class="cristal-p"><svg class="sombras" viewBox="0 0 100 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="mar m1"><path d="M17 120q1-21 5-25q6-4 12 0q4 4 5 25z"/><circle cx="28.5" cy="88" r="4.2"/><ellipse cx="28.5" cy="84" rx="13" ry="2.6"/><path d="M23 84q1-8 5.5-8t5.5 8z"/><ellipse cx="35" cy="104" rx="7" ry="5.5" transform="rotate(-25 35 104)"/><path class="gui" d="M38 101l17-13"/></g><g class="mar m2"><path d="M59 120q1-21 5-25q6-4 12 0q4 4 5 25z"/><circle cx="70.5" cy="91" r="4.2"/><ellipse cx="70.5" cy="87" rx="13" ry="2.6"/><path d="M65 87q1-8 5.5-8t5.5 8z"/></g></svg></div><div class="tablero"></div><i></i></div>
+  <div class="hoja der"><div class="cristal-p"><svg class="sombras" viewBox="0 0 100 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="mar m3"><path d="M21 120q1-21 5-25q6-4 12 0q4 4 5 25z"/><circle cx="32.5" cy="90" r="4.2"/><ellipse cx="32.5" cy="86" rx="13" ry="2.6"/><path d="M27 86q1-8 5.5-8t5.5 8z"/></g><g class="mar m4"><path d="M61 120q1-21 5-25q6-4 12 0q4 4 5 25z"/><circle cx="72.5" cy="88" r="4.2"/><ellipse cx="72.5" cy="84" rx="13" ry="2.6"/><path d="M67 84q1-8 5.5-8t5.5 8z"/><ellipse cx="79" cy="104" rx="7" ry="5.5" transform="rotate(-25 79 104)"/><path class="gui" d="M82 101l17-13"/></g></svg></div><div class="tablero"></div><i></i></div>
   <div class="rendija"></div>
+  <div class="umbral"></div>
+  <div class="notas"><span>&#9834;</span><span>&#9835;</span><span>&#9834;</span><span>&#9833;</span><span>&#9835;</span></div>
+  <div class="fulgor"></div>
 </div>
 
 <header class="hud">
@@ -28,14 +31,15 @@
 <section class="vista v-invita" aria-label="Portada">
   <p class="ceja" id="invCeja">Una serenata para ti</p>
   <h1 class="titulo" id="invTitulo">Te trajeron <em>serenata</em></h1>
-  <p class="sub" id="invSub">Sube el volumen y abre el balcón.</p>
+  <p class="de-parte" id="invDe" hidden></p>
+  <p class="sub" id="invSub">Afuera ya están afinando. Sube el volumen y abre el balcón.</p>
   <div class="pista-doble">
     <button class="btn grande pulso" id="btnAbrir" type="button">Abrir el balcón</button>
     <div class="desliza" aria-hidden="true">
-      <svg viewBox="0 0 40 14"><path d="M2 7h34M30 2l6 5-6 5"/></svg><span>o desliza las puertas</span><svg viewBox="0 0 40 14"><path d="M2 7h34M30 2l6 5-6 5"/></svg>
+      <svg viewBox="0 0 40 14"><path d="M2 7h34M30 2l6 5-6 5"/></svg><span>o empuja las puertas</span><svg viewBox="0 0 40 14"><path d="M2 7h34M30 2l6 5-6 5"/></svg>
     </div>
-    <button class="enlace" type="button" data-ir="crear">Regalar una serenata</button>
   </div>
+  <button class="enlace regalar" type="button" data-ir="crear">Regalar una serenata</button>
 </section>
 
 <section class="vista v-canta" aria-label="Serenata en curso">

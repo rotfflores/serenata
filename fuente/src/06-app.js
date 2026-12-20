@@ -61,7 +61,7 @@ function pintarInvita(){
   if(n){const em=document.createElement('em');em.textContent=n;t.append(em,', te trajeron serenata');}
   else{t.append('Te trajeron ');const em=document.createElement('em');em.textContent='serenata';t.append(em);}
   $('#invCeja').textContent=OCASIONES[datos.o].tema;
-  $('#invSub').textContent=(datos.de?'De parte de '+datos.de+'. ':'')+'Sube el volumen y abre el balcón.';
+  const de=$('#invDe');de.textContent=datos.de?'De parte de '+datos.de:'';de.hidden=!datos.de;
   Esc.paleta(datos.o);Esc.nombre(datos.para);
 }
 function ceja(t){$('#cantaCeja').textContent=t;}
@@ -297,7 +297,9 @@ function cuadro(){
     Pu.p+=(Pu.meta-Pu.p)*(1-Math.exp(-dt*(Pu.meta>.9?1.9:6)));
     if(Pu.meta===1&&Pu.p>.985)puertas.classList.add('suelta');
   }
-  puertas.style.setProperty('--p',Pu.p.toFixed(3));
+  /* en la portada las puertas se empujan solas de vez en cuando, como si la música las moviera */
+  const asomo=app.dataset.estado==='invita'&&!REDUCE&&!Pu.arr&&Pu.meta===0?.05*Math.pow(Math.max(0,Math.sin(reloj*1.15)),14)+.012*Math.pow(Math.max(0,Math.sin(reloj*1.15-.5)),20):0;
+  puertas.style.setProperty('--p',(Pu.p+asomo).toFixed(3));
   /* acercamiento lento durante la serenata */
   const zMeta=corriendo&&modo==='cancion'&&arr?1+.07*acotar(t/arr.fin,0,1)+niv*.012:1;
   zoom+=(zMeta-zoom)*Math.min(1,dt*2);
